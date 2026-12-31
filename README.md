@@ -34,9 +34,9 @@ ArgoCD (in GKE) ── watches gitops/ ──▶ Syncs Helm chart to GKE
 
 ## Roadmap
 
-- **Day 1 (Local `k3d`):** App + Helm chart + local `k6` load test (HPA + graceful `SIGTERM` rolling update).
-- **Day 2 (GCP + Terraform):** GCS remote state, VPC, Private Subnet, Cloud NAT, Artifact Registry, Workload Identity OIDC.
-- **Day 3 (GKE + ArgoCD + Observability):** Provision GKE via Terraform, deploy ArgoCD + `kube-prometheus-stack`.
-- **Day 4 (GitOps CI/CD):** End-to-end GitHub Actions OIDC → Artifact Registry → ArgoCD auto-sync.
-- **Day 5 (Load & Chaos Drills):** Live `k6` load test, expand-and-contract DB migration under load, NetworkPolicy, RBAC.
+- **Day 1 (Local `k3d`):** Go app + Helm chart (`PodDisruptionBudget`, `preStop`, probes, security context) + local `k6` load test (HPA + graceful `SIGTERM` rolling update).
+- **Day 2 (GCP + Terraform):** GCS remote state, VPC, Private Subnet, Cloud NAT, Artifact Registry, Workload Identity Federation (OIDC), Billing Budget alerts.
+- **Day 3 (GKE + ArgoCD + Observability):** Provision GKE via Terraform, deploy ArgoCD + `kube-prometheus-stack` (Grafana/Prometheus/Alertmanager webhook).
+- **Day 4 (GitOps CI/CD + DevSecOps):** GitHub Actions OIDC with `gitleaks`, `Trivy`, and `Infracost` → Artifact Registry → ArgoCD auto-sync.
+- **Day 5 (Load & Chaos Drills):** Live `k6` load test, expand-and-contract DB migration under load, node-drain test, NetworkPolicy, RBAC, and blameless postmortems (`docs/postmortems/`).
 - **Day 6 (Teardown & Polish):** Verify clean `terraform destroy` and document results.
