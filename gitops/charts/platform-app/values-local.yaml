@@ -1,0 +1,37 @@
+# Local k3d overrides (Day 1)
+image:
+  repository: platform-app
+  tag: "v1"
+  pullPolicy: Never
+
+appVersion: "v1"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 400m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
+
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: ""
+      paths:
+        - path: /
+          pathType: Prefix
+
+networkPolicy:
+  enabled: true
+  allowedIngressNamespaces:
+    - kube-system
+    - monitoring
+  allowPostgresEgress: true

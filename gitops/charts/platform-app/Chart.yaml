@@ -1,0 +1,6 @@
+apiVersion: v2
+name: platform-app
+description: Hardened cloud-native Go platform service with HPA, PDB, NetworkPolicy, and zero-downtime rollout
+type: application
+version: 0.1.0
+appVersion: "v1"
